@@ -27,6 +27,7 @@ fun KeyboardToolbar(
     val context = LocalContext.current
     var isListening by remember { mutableStateOf(false) }
 
+    // Инициализация голосового ввода через Android SpeechRecognizer
     val speechRecognizer = remember {
         SpeechRecognizer.createSpeechRecognizer(context).apply {
             setRecognitionListener(object : RecognitionListener {
@@ -57,6 +58,7 @@ fun KeyboardToolbar(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
+        // Кнопка эмодзи с иконкой 🤥 по твоему заказу
         Box(
             modifier = Modifier
                 .size(40.dp)
@@ -66,6 +68,7 @@ fun KeyboardToolbar(
             Text(text = "🤥", fontSize = 22.sp)
         }
 
+        // Кнопка голосового ввода с анимацией записи
         IconButton(
             onClick = {
                 if (!isListening) {

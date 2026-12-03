@@ -1,5 +1,6 @@
 package com.vibe.keyboard
 
+import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
@@ -11,6 +12,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.unit.dp
 
+// 1. Модификатор "Жидкое стекло" (Liquid Glass) для любого стиля
 fun Modifier.liquidGlass(enabled: Boolean, isDark: Boolean): Modifier = if (enabled) {
     this.background(
         brush = Brush.verticalGradient(
@@ -36,6 +38,7 @@ fun VibeKeyboardContainer(
     liquidGlass: Boolean,
     content: @Composable ColumnScope.() -> Unit
 ) {
+    // 2. Скругление верхних правых и левых углов всей клавы
     val keyboardShape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp, bottomStart = 0.dp, bottomEnd = 0.dp)
     
     val bgBrush = when (theme) {
