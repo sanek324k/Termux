@@ -1,8 +1,7 @@
 package com.vibe.keyboard
 
 import android.content.Context
-import android.content.SharedPreferences
-import androidx.core.content.edit
+import androidx.core.content.sharedPreferences
 
 enum class KeyboardTheme {
     MATERIAL_YOU,
